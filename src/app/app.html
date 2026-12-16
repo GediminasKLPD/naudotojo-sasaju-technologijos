@@ -1,14 +1,21 @@
 <main class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-12 col-lg-8">
-      <h1 class="h3 mb-4 text-center">Mini CRM</h1>
+  <h1 class="h3 mb-4 text-center">Mini CRM</h1>
 
+  <div class="row justify-content-center mb-4">
+    <div class="col-12 col-lg-8">
       <div class="card shadow-sm">
         <div class="card-body">
           <h2 class="h5 card-title mb-3">Register a company</h2>
-          <app-company-form (registered)="onRegistered($event)" />
+          <app-company-form />
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="h5 card-title mb-3">Companies</h2>
+      <app-company-list />
     </div>
   </div>
 </main>

@@ -1,6 +1,11 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { CompanyForm } from './company-form';
 import { Company } from '../company';
+import { FIREBASE_URL } from '../firebase';
+
+const COMPANIES_URL = `${FIREBASE_URL}/companies.json`;
 
 const VALID_COMPANY: Company = {
   name: 'UAB Pavyzdys',
@@ -14,15 +19,20 @@ const VALID_COMPANY: Company = {
 describe('CompanyForm', () => {
   let component: CompanyForm;
   let form: CompanyForm['form'];
+  let httpTesting: HttpTestingController;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CompanyForm],
+      providers: [provideHttpClient(), provideHttpClientTesting()]
     }).compileComponents();
 
     component = TestBed.createComponent(CompanyForm).componentInstance;
     form = component['form'];
+    httpTesting = TestBed.inject(HttpTestingController);
   });
+
+  afterEach(() => httpTesting.verify());
 
   const isValid = (field: keyof Company, value: string) => {
     form.controls[field].setValue(value);
@@ -78,23 +88,47 @@ describe('CompanyForm', () => {
     expect(isValid('phone', '+370 653 12345')).toBe(false);
   });
 
-  it('emits the company on a valid submit', () => {
-    const emitted: Company[] = [];
-    component.registered.subscribe(company => emitted.push(company));
-
+  it('saves a valid company, shows a success message and clears the form', () => {
     form.setValue(VALID_COMPANY);
     component['submit']();
 
-    expect(emitted).toEqual([VALID_COMPANY]);
+    expect(component['saving']()).toBe(true);
+
+    const req = httpTesting.expectOne(COMPANIES_URL);
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toEqual(VALID_COMPANY);
+    req.flush({ name: '-abc123' });
+
+    expect(component['saving']()).toBe(false);
+    expect(component['successMessage']()).toContain('UAB Pavyzdys');
+    expect(component['errorMessage']()).toBeNull();
+    expect(form.controls.name.value).toBe('');
   });
 
-  it('does not emit and marks fields as touched on an invalid submit', () => {
-    const emitted: Company[] = [];
-    component.registered.subscribe(company => emitted.push(company));
-
+  it('shows an error message and keeps the input when saving fails', () => {
+    form.setValue(VALID_COMPANY);
     component['submit']();
 
-    expect(emitted).toEqual([]);
+    httpTesting.expectOne(COMPANIES_URL).flush(null, { status: 503, statusText: 'Service Unavailable' });
+
+    expect(component['saving']()).toBe(false);
+    expect(component['errorMessage']()).toBeTruthy();
+    expect(component['successMessage']()).toBeNull();
+    expect(form.getRawValue()).toEqual(VALID_COMPANY);
+  });
+
+  it('ignores a second submit while saving', () => {
+    form.setValue(VALID_COMPANY);
+    component['submit']();
+    component['submit']();
+
+    httpTesting.expectOne(COMPANIES_URL).flush({ name: '-abc123' });
+  });
+
+  it('does not save and marks fields as touched on an invalid submit', () => {
+    component['submit']();
+
+    httpTesting.expectNone(COMPANIES_URL);
     expect(form.controls.name.touched).toBe(true);
     expect(form.controls.email.touched).toBe(true);
   });

@@ -1,0 +1,40 @@
+@if (companyService.loading()) {
+  <div class="d-flex align-items-center justify-content-center gap-2 py-4 text-body-secondary" role="status">
+    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+    Loading companies...
+  </div>
+} @else if (companyService.loadError(); as error) {
+  <div class="alert alert-danger d-flex align-items-center mb-0" role="alert">
+    <span class="flex-grow-1">{{ error }}</span>
+    <button type="button" class="btn btn-sm btn-outline-danger" (click)="companyService.load()">Retry</button>
+  </div>
+} @else if (companyService.companies().length === 0) {
+  <p class="text-center text-body-secondary py-4 mb-0">No companies registered yet.</p>
+} @else {
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Code</th>
+          <th scope="col">VAT code</th>
+          <th scope="col">Address</th>
+          <th scope="col">Email</th>
+          <th scope="col">Phone</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (company of companyService.companies(); track company.id) {
+          <tr>
+            <td class="fw-semibold">{{ company.name }}</td>
+            <td>{{ company.code || '—' }}</td>
+            <td>{{ company.vatCode || '—' }}</td>
+            <td>{{ company.address || '—' }}</td>
+            <td>{{ company.email }}</td>
+            <td class="text-nowrap">{{ company.phone || '—' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
