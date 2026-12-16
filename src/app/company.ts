@@ -6,3 +6,7 @@ export interface Company {
   email: string;
   phone: string;
 }
+
+export interface StoredCompany extends Company {
+  id: string;
+}

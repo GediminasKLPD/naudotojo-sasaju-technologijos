@@ -89,5 +89,26 @@
     </div>
   </div>
 
-  <button type="submit" class="btn btn-primary w-100">Register</button>
+  <button type="submit" class="btn btn-primary w-100" [disabled]="saving()">
+    @if (saving()) {
+      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      Saving...
+    } @else {
+      Register
+    }
+  </button>
+
+  @if (successMessage(); as message) {
+    <div class="alert alert-success d-flex align-items-center mt-3 mb-0" role="status">
+      <span class="flex-grow-1">{{ message }}</span>
+      <button type="button" class="btn-close" aria-label="Close" (click)="successMessage.set(null)"></button>
+    </div>
+  }
+
+  @if (errorMessage(); as message) {
+    <div class="alert alert-danger d-flex align-items-center mt-3 mb-0" role="alert">
+      <span class="flex-grow-1">{{ message }}</span>
+      <button type="button" class="btn-close" aria-label="Close" (click)="errorMessage.set(null)"></button>
+    </div>
+  }
 </form>
