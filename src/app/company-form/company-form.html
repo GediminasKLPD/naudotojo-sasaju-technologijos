@@ -1,0 +1,93 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="mb-3">
+    <label for="name" class="form-label">Company name <span class="text-danger">*</span></label>
+    <input
+      id="name"
+      type="text"
+      class="form-control"
+      formControlName="name"
+      [class.is-invalid]="isInvalid('name')">
+    @if (isInvalid('name')) {
+      <div class="invalid-feedback">
+        @if (form.controls.name.hasError('required')) {
+          Company name is required.
+        } @else {
+          Company name must be 2–30 characters long.
+        }
+      </div>
+    }
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label for="code" class="form-label">Company code</label>
+      <input
+        id="code"
+        type="text"
+        inputmode="numeric"
+        class="form-control"
+        formControlName="code"
+        [class.is-invalid]="isInvalid('code')">
+      @if (isInvalid('code')) {
+        <div class="invalid-feedback">Company code can only contain digits.</div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="vatCode" class="form-label">VAT code</label>
+      <input
+        id="vatCode"
+        type="text"
+        class="form-control"
+        placeholder="LT123456789"
+        formControlName="vatCode"
+        [class.is-invalid]="isInvalid('vatCode')">
+      @if (isInvalid('vatCode')) {
+        <div class="invalid-feedback">VAT code must be digits, optionally starting with "LT".</div>
+      }
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="address" class="form-label">Address</label>
+    <input id="address" type="text" class="form-control" formControlName="address">
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+      <input
+        id="email"
+        type="email"
+        class="form-control"
+        placeholder="info@company.lt"
+        formControlName="email"
+        [class.is-invalid]="isInvalid('email')">
+      @if (isInvalid('email')) {
+        <div class="invalid-feedback">
+          @if (form.controls.email.hasError('required')) {
+            Email is required.
+          } @else {
+            Enter a valid email address.
+          }
+        </div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="phone" class="form-label">Phone</label>
+      <input
+        id="phone"
+        type="tel"
+        class="form-control"
+        placeholder="+37065312345"
+        formControlName="phone"
+        [class.is-invalid]="isInvalid('phone')">
+      @if (isInvalid('phone')) {
+        <div class="invalid-feedback">Phone must look like +37065312345 (10–12 characters).</div>
+      }
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary w-100">Register</button>
+</form>
