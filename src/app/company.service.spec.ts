@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { provideHttpClient } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Company } from './company';
-import { CompanyService } from './company.service';
+import { CompanyService, databaseErrorMessage } from './company.service';
 import { FIREBASE_URL } from './firebase';
 
 const COMPANIES_URL = `${FIREBASE_URL}/companies.json`;
@@ -81,5 +81,41 @@ describe('CompanyService', () => {
     httpTesting.expectOne(COMPANIES_URL).flush(null, { status: 503, statusText: 'Service Unavailable' });
 
     expect(service.companies()).toEqual([]);
+  });
+
+  it('reports missing permissions when Firebase denies loading', () => {
+    service.load();
+    httpTesting.expectOne(COMPANIES_URL)
+      .flush({ error: 'Permission denied' }, { status: 401, statusText: 'Unauthorized' });
+
+    expect(service.loadError()).toContain("don't have permission");
+  });
+
+  it('clears the loaded data, e.g. on logout', () => {
+    service.load();
+    httpTesting.expectOne(COMPANIES_URL).flush({ '-a': COMPANY });
+
+    service.clear();
+
+    expect(service.companies()).toEqual([]);
+    expect(service.loadError()).toBeNull();
+  });
+});
+
+describe('databaseErrorMessage', () => {
+  it('reports connection problems', () => {
+    expect(databaseErrorMessage(new HttpErrorResponse({ status: 0 }), 'load')).toContain('Could not connect');
+  });
+
+  it('reports missing permissions for both loading and saving', () => {
+    const denied = new HttpErrorResponse({ status: 401 });
+    expect(databaseErrorMessage(denied, 'load')).toContain('permission to view');
+    expect(databaseErrorMessage(denied, 'save')).toContain('permission to save');
+  });
+
+  it('falls back to a generic load or save message', () => {
+    const serverError = new HttpErrorResponse({ status: 500 });
+    expect(databaseErrorMessage(serverError, 'load')).toBe('Could not load companies from the database.');
+    expect(databaseErrorMessage(serverError, 'save')).toBe('Could not save the company. Please try again.');
   });
 });

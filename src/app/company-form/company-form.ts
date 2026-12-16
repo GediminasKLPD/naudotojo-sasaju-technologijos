@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { Company } from '../company';
-import { CompanyService } from '../company.service';
+import { CompanyService, databaseErrorMessage } from '../company.service';
 
 const DIGITS_ONLY = /^\d+$/;
 const VAT_CODE = /^(LT)?\d+$/;
@@ -60,7 +60,7 @@ export class CompanyForm {
           this.successMessage.set(`"${saved.name}" was saved successfully.`);
           this.form.reset();
         },
-        error: () => this.errorMessage.set('Could not save the company. Please try again.')
+        error: error => this.errorMessage.set(databaseErrorMessage(error, 'save'))
       });
   }
 }

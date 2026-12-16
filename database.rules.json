@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "companies": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    }
+  }
+}
