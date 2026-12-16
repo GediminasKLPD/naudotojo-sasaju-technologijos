@@ -1,21 +1,45 @@
-<main class="container py-5">
-  <h1 class="h3 mb-4 text-center">Mini CRM</h1>
+@if (authService.user(); as user) {
+  <nav class="navbar bg-body-tertiary border-bottom">
+    <div class="container">
+      <span class="navbar-brand fw-semibold">Mini CRM</span>
+      <div class="d-flex align-items-center gap-3">
+        <span class="small text-body-secondary">{{ user.email }}</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="logOut()">Log out</button>
+      </div>
+    </div>
+  </nav>
 
-  <div class="row justify-content-center mb-4">
-    <div class="col-12 col-lg-8">
-      <div class="card shadow-sm">
-        <div class="card-body">
-          <h2 class="h5 card-title mb-3">Register a company</h2>
-          <app-company-form />
+  <main class="container py-4">
+    <div class="row justify-content-center mb-4">
+      <div class="col-12 col-lg-8">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="h5 card-title mb-3">Register a company</h2>
+            <app-company-form />
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="card shadow-sm">
-    <div class="card-body">
-      <h2 class="h5 card-title mb-3">Companies</h2>
-      <app-company-list />
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 card-title mb-3">Companies</h2>
+        <app-company-list />
+      </div>
     </div>
-  </div>
-</main>
+  </main>
+} @else {
+  <main class="container py-5">
+    <h1 class="h3 mb-4 text-center">Mini CRM</h1>
+
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <app-auth-form />
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+}

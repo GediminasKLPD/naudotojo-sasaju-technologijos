@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { Observable, finalize, map, tap } from 'rxjs';
 import { Company, StoredCompany } from './company';
@@ -24,7 +24,7 @@ export class CompanyService {
           const companies = Object.entries(data ?? {}).map(([id, company]) => ({ id, ...company }));
           this.companies.set(companies);
         },
-        error: () => this.loadError.set('Could not load companies from the database.')
+        error: error => this.loadError.set(databaseErrorMessage(error, 'load'))
       });
   }
 
@@ -34,4 +34,28 @@ export class CompanyService {
       tap(saved => this.companies.update(companies => [...companies, saved]))
     );
   }
+
+  clear(): void {
+    this.companies.set([]);
+    this.loadError.set(null);
+  }
+}
+
+export function databaseErrorMessage(error: unknown, action: 'load' | 'save'): string {
+  if (error instanceof HttpErrorResponse) {
+    if (error.status === 0) {
+      return 'Could not connect to the database. Check your internet connection.';
+    }
+
+    // Firebase answers 401 "Permission denied" when the database rules don't allow the request.
+    if (error.status === 401 || error.status === 403) {
+      return action === 'load'
+        ? "You don't have permission to view companies. Try logging in again."
+        : "You don't have permission to save companies. Try logging in again.";
+    }
+  }
+
+  return action === 'load'
+    ? 'Could not load companies from the database.'
+    : 'Could not save the company. Please try again.';
 }
