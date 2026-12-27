@@ -3,6 +3,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../auth.service';
+import { Button } from '../../components/button/button';
+import { FormInput } from '../../components/form-input/form-input';
 import { showError } from '../../form-utils';
 import { Category, RecipeInput } from '../../models';
 import { RecipeService, dbErrorMessage } from '../../recipe.service';
@@ -10,7 +12,7 @@ import { RecipeService, dbErrorMessage } from '../../recipe.service';
 // 10. Create / edit recipe page
 @Component({
   selector: 'app-recipe-form-page',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, Button, FormInput],
   templateUrl: './recipe-form.html'
 })
 export class RecipeFormPage {

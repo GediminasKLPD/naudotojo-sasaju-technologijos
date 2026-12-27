@@ -3,14 +3,15 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../auth.service';
-import { CommentSection } from '../../comment-section/comment-section';
+import { Button } from '../../components/button/button';
+import { CommentSection } from '../../components/comment-section/comment-section';
 import { Category, Recipe } from '../../models';
 import { RecipeService, dbErrorMessage } from '../../recipe.service';
 
 // 7. Single recipe page
 @Component({
   selector: 'app-recipe-detail-page',
-  imports: [DatePipe, RouterLink, CommentSection],
+  imports: [DatePipe, RouterLink, Button, CommentSection],
   templateUrl: './recipe-detail.html'
 })
 export class RecipeDetailPage {

@@ -5,34 +5,18 @@
         <h1 class="h4 card-title mb-3">Log in</h1>
 
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-          <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input id="email" type="email" class="form-control" autocomplete="email"
-                   formControlName="email" [class.is-invalid]="showError(form.controls.email)">
-            <!-- 11. Field errors -->
-            @if (showError(form.controls.email)) {
-              <div class="invalid-feedback">
-                {{ form.controls.email.hasError('required') ? 'Email is required.' : 'Enter a valid email address.' }}
-              </div>
-            }
-          </div>
+          <app-form-input fieldId="email" label="Email" type="email" autocomplete="email"
+                          [control]="form.controls.email" errorText="Enter a valid email address." />
 
-          <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
-            <input id="password" type="password" class="form-control" autocomplete="current-password"
-                   formControlName="password" [class.is-invalid]="showError(form.controls.password)">
-            @if (showError(form.controls.password)) {
-              <div class="invalid-feedback">Password is required.</div>
-            }
-          </div>
+          <app-form-input fieldId="password" label="Password" type="password" autocomplete="current-password"
+                          [control]="form.controls.password" />
 
           @if (errorMessage(); as message) {
             <div class="alert alert-danger">{{ message }}</div>
           }
 
-          <button type="submit" class="btn btn-primary w-100" [disabled]="submitting()">
-            {{ submitting() ? 'Logging in...' : 'Log in' }}
-          </button>
+          <app-button buttonType="submit" buttonClass="btn-primary w-100"
+                      text="Log in" loadingText="Logging in..." [loading]="submitting()" />
         </form>
 
         <p class="text-center small mt-3 mb-0">

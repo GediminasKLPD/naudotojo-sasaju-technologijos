@@ -39,7 +39,6 @@
     <div class="alert alert-danger">{{ message }}</div>
   }
 
-  <button type="submit" class="btn btn-outline-primary" [disabled]="saving()">
-    {{ saving() ? 'Posting...' : 'Post comment' }}
-  </button>
+  <app-button buttonType="submit" buttonClass="btn-outline-primary"
+              text="Post comment" loadingText="Posting..." [loading]="saving()" />
 </form>

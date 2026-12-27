@@ -1,0 +1,11 @@
+<div class="mb-3">
+  <label [for]="fieldId()" class="form-label">{{ label() }}</label>
+  <input [id]="fieldId()" [type]="type()" class="form-control" [attr.autocomplete]="autocomplete()"
+         [formControl]="control()" [class.is-invalid]="showError(control())">
+  <!-- 11. Field errors -->
+  @if (showError(control())) {
+    <div class="invalid-feedback">
+      {{ control().hasError('required') ? label() + ' is required.' : errorText() }}
+    </div>
+  }
+</div>

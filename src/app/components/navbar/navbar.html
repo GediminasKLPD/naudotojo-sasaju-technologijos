@@ -5,7 +5,7 @@
     @if (authService.user(); as user) {
       <div class="d-flex align-items-center gap-3">
         <span class="small text-body-secondary">{{ user.displayName }}</span>
-        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="logout()">Log out</button>
+        <app-button text="Log out" buttonClass="btn-sm btn-outline-secondary" (clicked)="logout()" />
       </div>
     } @else {
       <div class="d-flex gap-2">
