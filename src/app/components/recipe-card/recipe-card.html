@@ -1,0 +1,11 @@
+<div class="card h-100 shadow-sm">
+  <div class="card-body">
+    <h2 class="h5 card-title">
+      <a class="stretched-link text-decoration-none" [routerLink]="['/recipes', recipe().id]">{{ recipe().title }}</a>
+    </h2>
+    <span class="badge text-bg-secondary mb-2">{{ categoryName() }}</span>
+    <p class="card-text small text-body-secondary mb-0">
+      {{ recipe().prepMinutes }} min · by {{ recipe().ownerName }}
+    </p>
+  </div>
+</div>

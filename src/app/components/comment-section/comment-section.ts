@@ -2,14 +2,15 @@ import { Component, DestroyRef, OnInit, inject, input, signal } from '@angular/c
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { showError } from '../form-utils';
-import { RecipeComment } from '../models';
-import { RecipeService, dbErrorMessage } from '../recipe.service';
+import { showError } from '../../form-utils';
+import { RecipeComment } from '../../models';
+import { RecipeService, dbErrorMessage } from '../../recipe.service';
+import { Button } from '../button/button';
 
 // 9. Comments of one recipe
 @Component({
   selector: 'app-comment-section',
-  imports: [DatePipe, ReactiveFormsModule],
+  imports: [DatePipe, ReactiveFormsModule, Button],
   templateUrl: './comment-section.html'
 })
 export class CommentSection implements OnInit {

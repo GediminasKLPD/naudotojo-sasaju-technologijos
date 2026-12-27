@@ -2,19 +2,19 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService, authErrorMessage } from '../../auth.service';
-import { showError } from '../../form-utils';
+import { Button } from '../../components/button/button';
+import { FormInput } from '../../components/form-input/form-input';
 
 // 7. Register page
 @Component({
   selector: 'app-register-page',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, Button, FormInput],
   templateUrl: './register.html'
 })
 export class RegisterPage {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
-  protected readonly showError = showError;
   protected readonly submitting = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
 

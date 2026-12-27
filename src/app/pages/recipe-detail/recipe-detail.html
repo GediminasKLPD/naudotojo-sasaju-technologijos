@@ -21,7 +21,7 @@
         @if (isOwner()) {
           <div class="d-flex gap-2">
             <a class="btn btn-sm btn-outline-primary" [routerLink]="['/recipes', recipe.id, 'edit']">Edit</a>
-            <button type="button" class="btn btn-sm btn-outline-danger" (click)="delete()">Delete</button>
+            <app-button text="Delete" buttonClass="btn-sm btn-outline-danger" (clicked)="delete()" />
           </div>
         }
       </div>

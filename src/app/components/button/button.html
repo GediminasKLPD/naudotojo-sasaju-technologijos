@@ -1,0 +1,3 @@
+<button [type]="buttonType()" class="btn" [class]="buttonClass()" [disabled]="loading()" (click)="clicked.emit()">
+  {{ loading() ? loadingText() : text() }}
+</button>

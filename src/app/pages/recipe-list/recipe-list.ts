@@ -2,13 +2,14 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { RecipeCard } from '../../components/recipe-card/recipe-card';
 import { Category, Recipe } from '../../models';
 import { RecipeService, dbErrorMessage } from '../../recipe.service';
 
 // 7. Recipe list page
 @Component({
   selector: 'app-recipe-list-page',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, RecipeCard],
   templateUrl: './recipe-list.html'
 })
 export class RecipeListPage {
