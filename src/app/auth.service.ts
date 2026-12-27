@@ -1,123 +1,69 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
-import { Observable, map, tap } from 'rxjs';
-import { FIREBASE_API_KEY } from './firebase';
-
-export interface AuthUser {
-  id: string;
-  email: string;
-  token: string;
-  expiresAt: number;
-}
-
-// Response of the Firebase Authentication REST API (accounts:signUp / accounts:signInWithPassword).
-interface AuthResponse {
-  localId: string;
-  email: string;
-  idToken: string;
-  refreshToken: string;
-  expiresIn: string;
-}
-
-const AUTH_URL = 'https://identitytoolkit.googleapis.com/v1/accounts';
-const STORAGE_KEY = 'authUser';
+import { Injectable, signal } from '@angular/core';
+import {
+  User,
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut,
+  updateProfile
+} from 'firebase/auth';
+import { auth } from './firebase';
+import { AppUser } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly http = inject(HttpClient);
-  private logoutTimer?: ReturnType<typeof setTimeout>;
-
-  readonly user = signal<AuthUser | null>(null);
+  // Current user (null = logged out)
+  readonly user = signal<AppUser | null>(null);
 
   constructor() {
-    this.restoreSession();
+    // Sync with Firebase
+    onAuthStateChanged(auth, user => this.user.set(user ? toAppUser(user) : null));
   }
 
-  signUp(email: string, password: string): Observable<AuthUser> {
-    return this.authenticate('signUp', email, password);
+  // 4. Register
+  async register(displayName: string, email: string, password: string): Promise<void> {
+    const { user } = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(user, { displayName });
+    // Name isn't in the first auth event
+    this.user.set(toAppUser(user));
   }
 
-  logIn(email: string, password: string): Observable<AuthUser> {
-    return this.authenticate('signInWithPassword', email, password);
+  // 4. Log in
+  async login(email: string, password: string): Promise<void> {
+    await signInWithEmailAndPassword(auth, email, password);
   }
 
-  logOut(): void {
-    clearTimeout(this.logoutTimer);
-    this.user.set(null);
-    localStorage.removeItem(STORAGE_KEY);
-  }
-
-  private authenticate(endpoint: string, email: string, password: string): Observable<AuthUser> {
-    return this.http
-      .post<AuthResponse>(
-        `${AUTH_URL}:${endpoint}`,
-        { email, password, returnSecureToken: true },
-        { params: { key: FIREBASE_API_KEY } }
-      )
-      .pipe(
-        map(response => ({
-          id: response.localId,
-          email: response.email,
-          token: response.idToken,
-          expiresAt: Date.now() + Number(response.expiresIn) * 1000
-        })),
-        tap(user => this.startSession(user))
-      );
-  }
-
-  private startSession(user: AuthUser): void {
-    this.user.set(user);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-
-    // Firebase ID tokens expire (after an hour), so log out when that happens.
-    clearTimeout(this.logoutTimer);
-    this.logoutTimer = setTimeout(() => this.logOut(), user.expiresAt - Date.now());
-  }
-
-  private restoreSession(): void {
-    let user: AuthUser | null = null;
-    try {
-      user = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
-    } catch {
-      // Ignore a corrupted session; the user just logs in again.
-    }
-
-    if (user && user.expiresAt > Date.now()) {
-      this.startSession(user);
-    } else {
-      localStorage.removeItem(STORAGE_KEY);
-    }
+  // 4. Log out
+  logout(): Promise<void> {
+    return signOut(auth);
   }
 }
 
+function toAppUser(user: User): AppUser {
+  return {
+    uid: user.uid,
+    email: user.email ?? '',
+    displayName: user.displayName || user.email || 'User'
+  };
+}
+
+// Readable auth errors
 export function authErrorMessage(error: unknown): string {
-  if (!(error instanceof HttpErrorResponse)) {
-    return 'Something went wrong. Please try again.';
-  }
-
-  if (error.status === 0) {
-    return 'Could not connect to the server. Check your internet connection.';
-  }
-
-  // Firebase returns codes like "EMAIL_EXISTS", sometimes followed by details,
-  // e.g. "WEAK_PASSWORD : Password should be at least 6 characters".
-  const code: string = error.error?.error?.message ?? '';
-
-  switch (code.split(' ')[0]) {
-    case 'INVALID_LOGIN_CREDENTIALS':
-    case 'EMAIL_NOT_FOUND':
-    case 'INVALID_PASSWORD':
+  switch ((error as { code?: string })?.code) {
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
       return 'Incorrect email or password.';
-    case 'EMAIL_EXISTS':
+    case 'auth/email-already-in-use':
       return 'An account with this email already exists.';
-    case 'WEAK_PASSWORD':
+    case 'auth/weak-password':
       return 'Password must be at least 6 characters long.';
-    case 'INVALID_EMAIL':
+    case 'auth/invalid-email':
       return 'Enter a valid email address.';
-    case 'USER_DISABLED':
-      return 'This account has been disabled.';
-    case 'TOO_MANY_ATTEMPTS_TRY_LATER':
+    case 'auth/too-many-requests':
       return 'Too many attempts. Please try again later.';
+    case 'auth/network-request-failed':
+      return 'Could not connect. Check your internet connection.';
     default:
       return 'Something went wrong. Please try again.';
   }

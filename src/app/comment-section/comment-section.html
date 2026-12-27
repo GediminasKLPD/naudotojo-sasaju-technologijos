@@ -1,0 +1,45 @@
+<h2 class="h5 mb-3">Comments ({{ comments().length }})</h2>
+
+@if (loading()) {
+  <div class="text-body-secondary py-3">
+    <span class="spinner-border spinner-border-sm me-2"></span>Loading comments...
+  </div>
+} @else if (error(); as message) {
+  <div class="alert alert-danger">{{ message }}</div>
+} @else if (comments().length === 0) {
+  <p class="text-body-secondary">No comments yet.</p>
+} @else {
+  <ul class="list-group mb-3">
+    @for (comment of comments(); track comment.id) {
+      <li class="list-group-item">
+        <div class="d-flex flex-wrap justify-content-between gap-2 small text-body-secondary mb-1">
+          <span class="fw-semibold">{{ comment.authorName }}</span>
+          <span>{{ comment.createdAt | date: 'short' }}</span>
+        </div>
+        <div style="white-space: pre-wrap">{{ comment.text }}</div>
+      </li>
+    }
+  </ul>
+}
+
+<form [formGroup]="form" (ngSubmit)="add()" novalidate>
+  <div class="mb-2">
+    <label for="comment" class="form-label visually-hidden">Comment</label>
+    <textarea id="comment" rows="2" class="form-control" placeholder="Write a comment..."
+              formControlName="text" [class.is-invalid]="showError(form.controls.text)"></textarea>
+    <!-- 11. Field errors -->
+    @if (showError(form.controls.text)) {
+      <div class="invalid-feedback">
+        {{ form.controls.text.hasError('maxlength') ? 'Comment can be at most 500 characters.' : 'Comment cannot be empty.' }}
+      </div>
+    }
+  </div>
+
+  @if (saveError(); as message) {
+    <div class="alert alert-danger">{{ message }}</div>
+  }
+
+  <button type="submit" class="btn btn-outline-primary" [disabled]="saving()">
+    {{ saving() ? 'Posting...' : 'Post comment' }}
+  </button>
+</form>

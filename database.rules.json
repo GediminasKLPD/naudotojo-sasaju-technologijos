@@ -1,8 +1,51 @@
 {
+  // 6. Database access rules
   "rules": {
-    "companies": {
+    // Categories: read-only
+    "categories": {
       ".read": "auth != null",
-      ".write": "auth != null"
+      ".write": false
+    },
+
+    "recipes": {
+      ".read": "auth != null",
+      "$recipeId": {
+        // 5. Create as yourself; edit/delete only your own
+        ".write": "auth != null && (data.exists() ? data.child('ownerId').val() === auth.uid : newData.child('ownerId').val() === auth.uid)",
+
+        // 11. Structure and field types
+        ".validate": "newData.hasChildren(['title', 'description', 'categoryId', 'prepMinutes', 'ownerId', 'ownerName', 'createdAt'])",
+        "title": { ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 80" },
+        "description": { ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 2000" },
+        // 11. Category must exist
+        "categoryId": { ".validate": "newData.isString() && root.child('categories/' + newData.val()).exists()" },
+        "prepMinutes": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1440" },
+        "ownerId": { ".validate": "newData.val() === auth.uid" },
+        "ownerName": { ".validate": "newData.isString() && newData.val().length > 0" },
+        "createdAt": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "comments": {
+      ".read": "auth != null",
+      "$recipeId": {
+        // Recipe owner deletes all (with recipe)
+        ".write": "auth != null && !newData.exists() && root.child('recipes/' + $recipeId + '/ownerId').val() === auth.uid",
+
+        "$commentId": {
+          // Anyone logged in can add own comment
+          ".write": "auth != null && !data.exists() && newData.child('authorId').val() === auth.uid",
+
+          // 11. Structure, types, recipe must exist
+          ".validate": "newData.hasChildren(['text', 'authorId', 'authorName', 'createdAt']) && root.child('recipes/' + $recipeId).exists()",
+          "text": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 500" },
+          "authorId": { ".validate": "newData.val() === auth.uid" },
+          "authorName": { ".validate": "newData.isString() && newData.val().length > 0" },
+          "createdAt": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      }
     }
   }
 }

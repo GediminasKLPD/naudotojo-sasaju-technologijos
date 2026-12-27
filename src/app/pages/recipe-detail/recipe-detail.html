@@ -1,0 +1,42 @@
+<a routerLink="/recipes" class="d-inline-block mb-3">&larr; Back to recipes</a>
+
+@if (loading() || deleting()) {
+  <div class="text-center text-body-secondary py-5">
+    <span class="spinner-border spinner-border-sm me-2"></span>{{ deleting() ? 'Deleting...' : 'Loading recipe...' }}
+  </div>
+} @else if (!recipe() && error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+} @else if (recipe(); as recipe) {
+  @if (error(); as message) {
+    <div class="alert alert-danger">{{ message }}</div>
+  }
+
+  <!-- 9. Recipe fields -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+        <h1 class="h3 mb-0">{{ recipe.title }}</h1>
+
+        <!-- 5. Owner actions -->
+        @if (isOwner()) {
+          <div class="d-flex gap-2">
+            <a class="btn btn-sm btn-outline-primary" [routerLink]="['/recipes', recipe.id, 'edit']">Edit</a>
+            <button type="button" class="btn btn-sm btn-outline-danger" (click)="delete()">Delete</button>
+          </div>
+        }
+      </div>
+
+      <p class="text-body-secondary small mb-3">
+        <span class="badge text-bg-secondary me-2">{{ categoryName() }}</span>
+        {{ recipe.prepMinutes }} min · by {{ recipe.ownerName }} · {{ recipe.createdAt | date: 'mediumDate' }}
+      </p>
+
+      <p class="mb-0" style="white-space: pre-wrap">{{ recipe.description }}</p>
+    </div>
+  </div>
+
+  <!-- 9. Related comments -->
+  <app-comment-section [recipeId]="recipe.id" />
+} @else {
+  <p class="text-center text-body-secondary py-5">This recipe doesn't exist or was deleted.</p>
+}
