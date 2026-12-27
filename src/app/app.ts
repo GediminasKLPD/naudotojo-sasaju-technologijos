@@ -1,22 +1,11 @@
-import { Component, inject } from '@angular/core';
-import { AuthForm } from './auth-form/auth-form';
-import { AuthService } from './auth.service';
-import { CompanyForm } from './company-form/company-form';
-import { CompanyList } from './company-list/company-list';
-import { CompanyService } from './company.service';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { Navbar } from './navbar/navbar';
 
 @Component({
   selector: 'app-root',
-  imports: [AuthForm, CompanyForm, CompanyList],
+  imports: [RouterOutlet, Navbar],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  protected readonly authService = inject(AuthService);
-  private readonly companyService = inject(CompanyService);
-
-  protected logOut(): void {
-    this.authService.logOut();
-    this.companyService.clear();
-  }
-}
+export class App {}

@@ -1,0 +1,80 @@
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-8">
+    <a [routerLink]="id ? ['/recipes', id] : '/recipes'" class="d-inline-block mb-3">&larr; Cancel</a>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4 card-title mb-3">{{ id ? 'Edit recipe' : 'New recipe' }}</h1>
+
+        @if (loading()) {
+          <div class="text-center text-body-secondary py-4">
+            <span class="spinner-border spinner-border-sm me-2"></span>Loading recipe...
+          </div>
+        } @else if (loadError(); as message) {
+          <div class="alert alert-danger mb-0">{{ message }}</div>
+        } @else {
+          <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+            <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+              <input id="title" type="text" class="form-control"
+                     formControlName="title" [class.is-invalid]="showError(form.controls.title)">
+              <!-- 11. Field errors -->
+              @if (showError(form.controls.title)) {
+                <div class="invalid-feedback">
+                  {{ form.controls.title.hasError('required') ? 'Title is required.' : 'Title must be 3–80 characters long.' }}
+                </div>
+              }
+            </div>
+
+            <div class="row">
+              <div class="col-12 col-sm-7 mb-3">
+                <!-- 10. Choose related category -->
+                <label for="categoryId" class="form-label">Category</label>
+                <select id="categoryId" class="form-select"
+                        formControlName="categoryId" [class.is-invalid]="showError(form.controls.categoryId)">
+                  <option value="" disabled>Choose a category</option>
+                  @for (category of categories(); track category.id) {
+                    <option [value]="category.id">{{ category.name }}</option>
+                  }
+                </select>
+                @if (showError(form.controls.categoryId)) {
+                  <div class="invalid-feedback">Choose a category.</div>
+                }
+              </div>
+
+              <div class="col-12 col-sm-5 mb-3">
+                <label for="prepMinutes" class="form-label">Prep time (minutes)</label>
+                <input id="prepMinutes" type="number" min="1" max="1440" step="1" class="form-control"
+                       formControlName="prepMinutes" [class.is-invalid]="showError(form.controls.prepMinutes)">
+                @if (showError(form.controls.prepMinutes)) {
+                  <div class="invalid-feedback">
+                    {{ form.controls.prepMinutes.hasError('required') ? 'Prep time is required.' : 'Enter a whole number from 1 to 1440.' }}
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea id="description" rows="6" class="form-control"
+                        formControlName="description" [class.is-invalid]="showError(form.controls.description)"></textarea>
+              @if (showError(form.controls.description)) {
+                <div class="invalid-feedback">
+                  {{ form.controls.description.hasError('required') ? 'Description is required.' : 'Description must be 10–2000 characters long.' }}
+                </div>
+              }
+            </div>
+
+            @if (saveError(); as message) {
+              <div class="alert alert-danger">{{ message }}</div>
+            }
+
+            <button type="submit" class="btn btn-primary w-100" [disabled]="saving()">
+              {{ saving() ? 'Saving...' : (id ? 'Save changes' : 'Create recipe') }}
+            </button>
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</div>

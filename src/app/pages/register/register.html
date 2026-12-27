@@ -1,0 +1,57 @@
+<div class="row justify-content-center">
+  <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4 card-title mb-3">Create an account</h1>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="mb-3">
+            <label for="displayName" class="form-label">Name</label>
+            <input id="displayName" type="text" class="form-control" autocomplete="name"
+                   formControlName="displayName" [class.is-invalid]="showError(form.controls.displayName)">
+            <!-- 11. Field errors -->
+            @if (showError(form.controls.displayName)) {
+              <div class="invalid-feedback">
+                {{ form.controls.displayName.hasError('required') ? 'Name is required.' : 'Name must be 2–30 characters long.' }}
+              </div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" type="email" class="form-control" autocomplete="email"
+                   formControlName="email" [class.is-invalid]="showError(form.controls.email)">
+            @if (showError(form.controls.email)) {
+              <div class="invalid-feedback">
+                {{ form.controls.email.hasError('required') ? 'Email is required.' : 'Enter a valid email address.' }}
+              </div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input id="password" type="password" class="form-control" autocomplete="new-password"
+                   formControlName="password" [class.is-invalid]="showError(form.controls.password)">
+            @if (showError(form.controls.password)) {
+              <div class="invalid-feedback">
+                {{ form.controls.password.hasError('required') ? 'Password is required.' : 'Password must be at least 6 characters long.' }}
+              </div>
+            }
+          </div>
+
+          @if (errorMessage(); as message) {
+            <div class="alert alert-danger">{{ message }}</div>
+          }
+
+          <button type="submit" class="btn btn-primary w-100" [disabled]="submitting()">
+            {{ submitting() ? 'Creating account...' : 'Register' }}
+          </button>
+        </form>
+
+        <p class="text-center small mt-3 mb-0">
+          Already have an account? <a routerLink="/login">Log in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

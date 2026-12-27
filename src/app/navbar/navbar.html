@@ -1,0 +1,17 @@
+<nav class="navbar bg-body-tertiary border-bottom">
+  <div class="container flex-wrap gap-2">
+    <a class="navbar-brand fw-semibold" routerLink="/recipes">Recipe Book</a>
+
+    @if (authService.user(); as user) {
+      <div class="d-flex align-items-center gap-3">
+        <span class="small text-body-secondary">{{ user.displayName }}</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="logout()">Log out</button>
+      </div>
+    } @else {
+      <div class="d-flex gap-2">
+        <a class="btn btn-sm btn-outline-primary" routerLink="/login">Log in</a>
+        <a class="btn btn-sm btn-primary" routerLink="/register">Register</a>
+      </div>
+    }
+  </div>
+</nav>

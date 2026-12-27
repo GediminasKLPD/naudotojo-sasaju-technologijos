@@ -1,0 +1,139 @@
+{
+  "categories": {
+    "cat-breakfast": { "name": "Breakfast" },
+    "cat-soups": { "name": "Soups" },
+    "cat-mains": { "name": "Main dishes" },
+    "cat-salads": { "name": "Salads" },
+    "cat-desserts": { "name": "Desserts" },
+    "cat-baking": { "name": "Baking" }
+  },
+  "recipes": {
+    "rec-001": {
+      "title": "Cold beet soup (Šaltibarščiai)",
+      "description": "Grate boiled beets, chop cucumbers, dill and green onions. Mix with kefir and season with salt. Serve cold with hot boiled potatoes and a halved egg.",
+      "categoryId": "cat-soups",
+      "prepMinutes": 20,
+      "ownerId": "seed-user-ruta",
+      "ownerName": "Rūta",
+      "createdAt": 1796202000000
+    },
+    "rec-002": {
+      "title": "Potato pancakes",
+      "description": "Finely grate potatoes and one onion, squeeze out the liquid. Add an egg, two spoons of flour and salt. Fry spoonfuls in hot oil until golden. Serve with sour cream.",
+      "categoryId": "cat-mains",
+      "prepMinutes": 40,
+      "ownerId": "seed-user-tomas",
+      "ownerName": "Tomas",
+      "createdAt": 1796374800000
+    },
+    "rec-003": {
+      "title": "Cepelinai with meat",
+      "description": "Mix grated raw and mashed boiled potatoes into a dough. Wrap seasoned minced pork inside, shape into ovals and boil for 25 minutes. Serve with bacon and sour cream sauce.",
+      "categoryId": "cat-mains",
+      "prepMinutes": 120,
+      "ownerId": "seed-user-egle",
+      "ownerName": "Eglė",
+      "createdAt": 1796547600000
+    },
+    "rec-004": {
+      "title": "Overnight oats",
+      "description": "Mix oats, milk and yogurt in a jar, add honey and a pinch of cinnamon. Leave in the fridge overnight and top with fresh berries in the morning.",
+      "categoryId": "cat-breakfast",
+      "prepMinutes": 10,
+      "ownerId": "seed-user-ruta",
+      "ownerName": "Rūta",
+      "createdAt": 1796720400000
+    },
+    "rec-005": {
+      "title": "Greek salad",
+      "description": "Chop tomatoes, cucumber, red onion and pepper. Add olives and a block of feta. Dress with olive oil, oregano and a little lemon juice.",
+      "categoryId": "cat-salads",
+      "prepMinutes": 15,
+      "ownerId": "seed-user-tomas",
+      "ownerName": "Tomas",
+      "createdAt": 1796893200000
+    },
+    "rec-006": {
+      "title": "Honey cake (Medutis)",
+      "description": "Heat honey, butter and sugar, then mix in eggs, soda and flour. Bake thin layers, then stack them with sour cream and condensed milk filling. Rest overnight before serving.",
+      "categoryId": "cat-desserts",
+      "prepMinutes": 180,
+      "ownerId": "seed-user-egle",
+      "ownerName": "Eglė",
+      "createdAt": 1797066000000
+    },
+    "rec-007": {
+      "title": "Rye bread",
+      "description": "Mix rye flour, water, sourdough starter, salt and caraway seeds. Let it rise for several hours in a loaf tin, then bake at 200 °C for about an hour.",
+      "categoryId": "cat-baking",
+      "prepMinutes": 240,
+      "ownerId": "seed-user-tomas",
+      "ownerName": "Tomas",
+      "createdAt": 1797238800000
+    },
+    "rec-008": {
+      "title": "Mushroom soup",
+      "description": "Fry onions and sliced mushrooms in butter. Add diced potatoes and water, cook until soft. Stir in cream and season with salt, pepper and dill.",
+      "categoryId": "cat-soups",
+      "prepMinutes": 50,
+      "ownerId": "seed-user-egle",
+      "ownerName": "Eglė",
+      "createdAt": 1797411600000
+    },
+    "rec-009": {
+      "title": "Cottage cheese pancakes (Varškėtukai)",
+      "description": "Mix cottage cheese with an egg, sugar and a few spoons of flour. Shape small patties and fry on both sides. Serve with jam or sour cream.",
+      "categoryId": "cat-breakfast",
+      "prepMinutes": 30,
+      "ownerId": "seed-user-ruta",
+      "ownerName": "Rūta",
+      "createdAt": 1797584400000
+    }
+  },
+  "comments": {
+    "rec-001": {
+      "com-001": {
+        "text": "Perfect for hot summer days!",
+        "authorId": "seed-user-tomas",
+        "authorName": "Tomas",
+        "createdAt": 1796209200000
+      },
+      "com-002": {
+        "text": "I add a bit of horseradish, highly recommend.",
+        "authorId": "seed-user-egle",
+        "authorName": "Eglė",
+        "createdAt": 1796295600000
+      }
+    },
+    "rec-002": {
+      "com-003": {
+        "text": "Squeezing the potatoes really is the key step.",
+        "authorId": "seed-user-ruta",
+        "authorName": "Rūta",
+        "createdAt": 1796392800000
+      }
+    },
+    "rec-003": {
+      "com-004": {
+        "text": "Took me a while, but worth every minute.",
+        "authorId": "seed-user-tomas",
+        "authorName": "Tomas",
+        "createdAt": 1796634000000
+      },
+      "com-005": {
+        "text": "Tastes just like my grandma's.",
+        "authorId": "seed-user-ruta",
+        "authorName": "Rūta",
+        "createdAt": 1796644800000
+      }
+    },
+    "rec-006": {
+      "com-006": {
+        "text": "Made it for Christmas, everyone loved it.",
+        "authorId": "seed-user-ruta",
+        "authorName": "Rūta",
+        "createdAt": 1797080400000
+      }
+    }
+  }
+}
