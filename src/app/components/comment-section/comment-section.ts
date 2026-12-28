@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { showError } from '../../form-utils';
-import { RecipeComment } from '../../models';
+import { RecipeComment } from '../../models/recipe-comment';
 import { RecipeService, dbErrorMessage } from '../../recipe.service';
 import { Button } from '../button/button';
 

@@ -6,7 +6,8 @@ import { AuthService } from '../../auth.service';
 import { Button } from '../../components/button/button';
 import { FormInput } from '../../components/form-input/form-input';
 import { showError } from '../../form-utils';
-import { Category, RecipeInput } from '../../models';
+import { Category } from '../../models/category';
+import { RecipeInput } from '../../models/recipe';
 import { RecipeService, dbErrorMessage } from '../../recipe.service';
 
 // 10. Create / edit recipe page

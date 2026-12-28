@@ -3,7 +3,10 @@ import { DataSnapshot, get, onValue, push, ref, set, update } from 'firebase/dat
 import { Observable } from 'rxjs';
 import { AuthService } from './auth.service';
 import { db } from './firebase';
-import { AppUser, Category, Recipe, RecipeComment, RecipeInput } from './models';
+import { AppUser } from './models/app-user';
+import { Category } from './models/category';
+import { Recipe, RecipeInput } from './models/recipe';
+import { RecipeComment } from './models/recipe-comment';
 
 // 8. Firebase data service
 @Injectable({ providedIn: 'root' })

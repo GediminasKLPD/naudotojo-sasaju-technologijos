@@ -5,7 +5,8 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../auth.service';
 import { Button } from '../../components/button/button';
 import { CommentSection } from '../../components/comment-section/comment-section';
-import { Category, Recipe } from '../../models';
+import { Category } from '../../models/category';
+import { Recipe } from '../../models/recipe';
 import { RecipeService, dbErrorMessage } from '../../recipe.service';
 
 // 7. Single recipe page

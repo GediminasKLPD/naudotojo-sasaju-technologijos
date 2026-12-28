@@ -3,7 +3,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { RecipeCard } from '../../components/recipe-card/recipe-card';
-import { Category, Recipe } from '../../models';
+import { Category } from '../../models/category';
+import { Recipe } from '../../models/recipe';
 import { RecipeService, dbErrorMessage } from '../../recipe.service';
 
 // 7. Recipe list page

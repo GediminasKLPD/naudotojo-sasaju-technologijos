@@ -8,7 +8,7 @@ import {
   updateProfile
 } from 'firebase/auth';
 import { auth } from './firebase';
-import { AppUser } from './models';
+import { AppUser } from './models/app-user';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

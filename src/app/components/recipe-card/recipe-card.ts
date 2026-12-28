@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Recipe } from '../../models';
+import { Recipe } from '../../models/recipe';
 
 // 9. One recipe in the list
 @Component({
